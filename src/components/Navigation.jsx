@@ -1,19 +1,17 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+import {navItems} from "../utils/constants.js";
+import NavItem from "./NavItem.jsx";
 
-const NavItem = ({ item }) => {
+const Navigation = () => {
     return (
-        <li className="nav-item">
-            <NavLink
-                to={item.route}
-                className={({ isActive }) =>
-                    `nav-link btn mx-1 ${isActive ? 'btn-danger' : 'btn-outline-danger'}`
-                }
-            >
-                {item.title}
-            </NavLink>
-        </li>
+        <nav className="fixed-top ms-5 mt-2">
+            <ul className="nav">
+                {navItems.map(item =>
+                    <NavItem key={item.title} item={item}/>
+                )}
+            </ul>
+        </nav>
     );
 };
 
-export default NavItem;
+export default Navigation;

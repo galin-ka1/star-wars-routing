@@ -1,18 +1,10 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+import {Link} from "react-router";
 
-const NavItem = ({ item }) => {
+const NavItem = ({item}) => {
     return (
-        <li className="nav-item">
-            <NavLink
-                to={item.route}
-                className={({ isActive }) =>
-                    `nav-link btn mx-1 ${isActive ? 'btn-danger' : 'btn-outline-danger'}`
-                }
-            >
-                {item.title}
-            </NavLink>
-        </li>
+        <Link to={`${item.route}`}
+              className="nav-item btn btn-danger mx-1">{item.title}</Link>
     );
 };
 

@@ -7,11 +7,11 @@ import EmailMe from "./EmailMe.jsx";
 import { Route, Routes } from 'react-router';
 import { navItems } from "../utils/constants.jsx";
 
-const MainBlock = () => {
+const MainBlock = ({ hero, setHero }) => {
     return (
         <Routes>
-            {['/', `${navItems[0].route}`].map(p =>
-                <Route key={p} path={p} element={<Home />} />
+            {['/', `${navItems[0].route}/:heroId`, `${navItems[0].route}`].map(p =>
+                <Route key={p} path={p} element={<Home hero={hero} setHero={setHero} />} />
             )}
             <Route path={`${navItems[1].route}`} element={<AboutMe />} />
             <Route path={`${navItems[2].route}`} element={<StarWars />} />
@@ -23,3 +23,4 @@ const MainBlock = () => {
 };
 
 export default MainBlock;
+
